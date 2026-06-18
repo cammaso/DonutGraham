@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donut Palace – Stephenville, TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ─────────────────────────────────────────── */
+  :root {
+    --sugar:   #FFF6E8;
+    --glaze:   #F7C948;
+    --pink:    #F2607A;
+    --royal:   #2B1B6B;
+    --cream:   #FDE7C0;
+    --choc:    #3D1A0A;
+    --sprink1: #60CDDA;
+    --sprink2: #F2607A;
+    --sprink3: #A3E07A;
+    --white:   #FFFFFF;
+    --r: 18px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--sugar);
+    font-family: 'Nunito', sans-serif;
+    color: var(--choc);
+    overflow-x: hidden;
+  }
+
+  /* ── SPRINKLE BG ─────────────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(242,96,122,.07) 40px, rgba(242,96,122,.07) 42px),
+      repeating-linear-gradient(-45deg, transparent, transparent 60px, rgba(96,205,218,.07) 60px, rgba(96,205,218,.07) 62px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ────────────────────────────────────────────── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--royal);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 62px;
+    box-shadow: 0 4px 20px rgba(43,27,107,.4);
+  }
+  .nav-logo {
+    font-family: 'Fredoka One', cursive;
+    color: var(--glaze);
+    font-size: 1.5rem;
+    letter-spacing: .03em;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    text-decoration: none;
+  }
+  .nav-logo span { font-size: 1.6rem; }
+  .nav-links {
+    display: flex;
+    gap: 1.8rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .9rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--glaze); }
+
+  /* ── HERO ───────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 1.5rem 3rem;
+    overflow: hidden;
+  }
+
+  /* Floating donut rings behind hero */
+  .hero-ring {
+    position: absolute;
+    border-radius: 50%;
+    opacity: .13;
+    animation: floatRing 8s ease-in-out infinite;
+  }
+  .hero-ring:nth-child(1) { width:340px;height:340px;border:44px solid var(--pink);top:-80px;left:-100px;animation-delay:0s; }
+  .hero-ring:nth-child(2) { width:220px;height:220px;border:30px solid var(--glaze);top:60%;right:-60px;animation-delay:2s; }
+  .hero-ring:nth-child(3) { width:160px;height:160px;border:22px solid var(--sprink1);top:20%;right:8%;animation-delay:4s; }
+  .hero-ring:nth-child(4) { width:120px;height:120px;border:18px solid var(--sprink3);bottom:10%;left:12%;animation-delay:1.5s; }
+
+  @keyframes floatRing {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-20px) rotate(8deg); }
+  }
+
+  .crown { font-size: 4.5rem; display: block; animation: bounce 2s ease-in-out infinite; }
+  @keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+
+  .hero-eyebrow {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: .85rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin: .8rem 0 .5rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.2rem, 9vw, 7rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--royal);
+    text-shadow: 3px 3px 0 var(--glaze), 6px 6px 0 rgba(43,27,107,.1);
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--pink);
+    text-shadow: 2px 2px 0 rgba(242,96,122,.25);
+  }
+
+  .hero-sub {
+    margin: 1.2rem auto 0;
+    max-width: 520px;
+    font-size: 1.1rem;
+    color: var(--royal);
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  /* Donut SVG illustration */
+  .donut-hero {
+    margin: 2.5rem auto 1rem;
+    width: min(320px, 80vw);
+    animation: spin-slow 20s linear infinite;
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: .85rem 2.2rem;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: transform .15s, box-shadow .15s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.15); }
+  .btn-primary { background: var(--royal); color: var(--glaze); }
+  .btn-secondary { background: var(--pink); color: #fff; }
+  .btn-outline { background: transparent; border: 2.5px solid var(--royal); color: var(--royal); }
+
+  /* ── SECTION BASE ────────────────────────────────────── */
+  section { position: relative; z-index: 1; padding: 5rem 1.5rem; }
+  .section-inner { max-width: 1080px; margin: 0 auto; }
+
+  .section-tag {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: .78rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: .5rem;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: var(--royal);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  /* ── HOURS BAND ──────────────────────────────────────── */
+  .hours-band {
+    background: var(--royal);
+    color: var(--cream);
+    text-align: center;
+    padding: 1.6rem 1.5rem;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.15rem;
+    letter-spacing: .04em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+  }
+  .hours-band span { color: var(--glaze); }
+  .hours-band a { color: var(--glaze); text-decoration: none; }
+  .hours-band a:hover { text-decoration: underline; }
+
+  /* ── MENU ────────────────────────────────────────────── */
+  .menu-bg { background: var(--cream); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .menu-card {
+    background: var(--white);
+    border-radius: var(--r);
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(43,27,107,.08);
+    transition: transform .2s, box-shadow .2s;
+    text-align: center;
+  }
+  .menu-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(43,27,107,.15); }
+
+  .menu-card-emoji {
+    font-size: 3.8rem;
+    padding: 1.8rem 1rem .8rem;
+    display: block;
+  }
+  .menu-card h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    color: var(--royal);
+    padding: 0 1rem .3rem;
+  }
+  .menu-card p {
+    font-size: .88rem;
+    color: #7a5a48;
+    padding: 0 1.2rem 1.5rem;
+    line-height: 1.5;
+  }
+
+  /* ── ABOUT ───────────────────────────────────────────── */
+  .about-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+  .about-text { flex: 1 1 320px; }
+  .about-text p { font-size: 1.05rem; line-height: 1.8; color: #4a2e1e; margin-bottom: 1rem; }
+
+  .about-badge {
+    flex: 0 0 280px;
+    background: var(--royal);
+    border-radius: 50%;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(43,27,107,.3);
+    position: relative;
+  }
+  .about-badge::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    border: 2px dashed rgba(247,201,72,.4);
+  }
+  .about-badge .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--glaze);
+    line-height: 1;
+  }
+  .about-badge .big-label {
+    color: var(--cream);
+    font-family: 'Fredoka One', cursive;
+    font-size: .95rem;
+    margin-top: .3rem;
+  }
+
+  /* ── REVIEWS ─────────────────────────────────────────── */
+  .reviews-bg { background: var(--white); }
+  .stars { color: var(--glaze); font-size: 1.3rem; margin-bottom: .4rem; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .review-card {
+    background: var(--sugar);
+    border-radius: var(--r);
+    padding: 1.6rem;
+    border-left: 5px solid var(--glaze);
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+  .review-card p { font-size: .97rem; line-height: 1.6; color: #4a2e1e; font-style: italic; }
+  .review-author { font-weight: 700; color: var(--royal); margin-top: .8rem; font-size: .88rem; }
+
+  /* ── MAP / INFO ──────────────────────────────────────── */
+  .info-bg { background: var(--cream); }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .info-card {
+    background: var(--white);
+    border-radius: var(--r);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  }
+  .info-card .ico { font-size: 2.5rem; display: block; margin-bottom: .8rem; }
+  .info-card h4 { font-family: 'Fredoka One', cursive; color: var(--royal); font-size: 1.1rem; margin-bottom: .4rem; }
+  .info-card p  { font-size: .9rem; color: #7a5a48; line-height: 1.6; }
+  .info-card a  { color: var(--pink); font-weight: 700; text-decoration: none; }
+
+  /* ── MAP EMBED ───────────────────────────────────────── */
+  .map-wrap {
+    border-radius: var(--r);
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(43,27,107,.12);
+    margin-top: 2.5rem;
+    height: 340px;
+    background: #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    color: var(--royal);
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .map-wrap a.btn { margin-top: .5rem; }
+
+  /* ── FOOTER ──────────────────────────────────────────── */
+  footer {
+    background: var(--choc);
+    color: var(--cream);
+    text-align: center;
+    padding: 3rem 1.5rem;
+    font-size: .9rem;
+    line-height: 2;
+  }
+  footer .footer-logo {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: var(--glaze);
+    display: block;
+    margin-bottom: .5rem;
+  }
+  footer a { color: var(--pink); text-decoration: none; }
+
+  /* ── SCROLL REVEAL ───────────────────────────────────── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ──────────────────────────────────────── */
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .about-badge { margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#top"><span>👑</span> Donut Palace</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+  <div class="hero-ring"></div>
+
+  <span class="crown">👑</span>
+  <p class="hero-eyebrow">Stephenville, Texas · Est. Right Here on Graham St.</p>
+  <h1>Donut<br><em>Palace</em></h1>
+  <p class="hero-sub">Where every morning feels royal. Handcrafted donuts, kolaches, boudin rolls, and hot coffee — ready for you at <strong>4:30 AM</strong>.</p>
+
+  <!-- Animated donut SVG -->
+  <svg class="donut-hero" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Outer donut body -->
+    <circle cx="100" cy="100" r="80" fill="#F7C948"/>
+    <!-- Pink glaze drip -->
+    <path d="M40 90 Q50 60 80 55 Q110 48 140 60 Q165 70 165 100 Q165 130 140 145 Q110 162 80 155 Q50 148 38 125 Q30 110 40 90Z" fill="#F2607A" opacity=".92"/>
+    <!-- Sprinkles -->
+    <rect x="72" y="62" width="14" height="5" rx="2.5" fill="#60CDDA" transform="rotate(-20 72 62)"/>
+    <rect x="110" y="58" width="14" height="5" rx="2.5" fill="#A3E07A" transform="rotate(15 110 58)"/>
+    <rect x="130" y="90" width="14" height="5" rx="2.5" fill="#fff" transform="rotate(-35 130 90)"/>
+    <rect x="120" y="125" width="14" height="5" rx="2.5" fill="#60CDDA" transform="rotate(10 120 125)"/>
+    <rect x="78" y="138" width="14" height="5" rx="2.5" fill="#A3E07A" transform="rotate(-15 78 138)"/>
+    <rect x="54" y="112" width="14" height="5" rx="2.5" fill="#fff" transform="rotate(25 54 112)"/>
+    <!-- Hole -->
+    <circle cx="100" cy="100" r="32" fill="#FFF6E8"/>
+    <!-- Hole shadow -->
+    <circle cx="100" cy="100" r="32" fill="none" stroke="#e8cfa0" stroke-width="3"/>
+  </svg>
+
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="#menu">See the Menu 🍩</a>
+    <a class="btn btn-secondary" href="#visit">Find Us</a>
+    <a class="btn btn-outline" href="tel:+12544344150">Call (254) 434-4150</a>
+  </div>
+</section>
+
+<!-- HOURS BAND -->
+<div class="hours-band">
+  <div>🕓 Open daily <span>4:30 AM</span> — catch us early!</div>
+  <div>📍 <span>1421 N Graham St</span>, Stephenville TX 76401</div>
+  <div>📞 <a href="tel:+12544344150">(254) 434-4150</a></div>
+  <div>⭐ <span>4.5 stars</span> · 125 Google reviews</div>
+</div>
+
+<!-- MENU -->
+<section class="menu-bg" id="menu">
+  <div class="section-inner">
+    <p class="section-tag reveal">The Royal Spread</p>
+    <h2 class="reveal">Every bite, fit for a king.</h2>
+    <p class="reveal" style="max-width:560px;font-size:1.05rem;line-height:1.7;color:#4a2e1e;">Classic treats made fresh before sunrise. A little bit of everything — sweet, savory, and always made with love in small-town Texas style.</p>
+
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <span class="menu-card-emoji">🍩</span>
+        <h3>Classic Glazed</h3>
+        <p>The original. Pillowy dough, golden fry, a waterfall of sweet glaze. Some things don't need improving.</p>
+      </div>
+      <div class="menu-card reveal">
+        <span class="menu-card-emoji">🍫</span>
+        <h3>Chocolate Frosted</h3>
+        <p>Rich chocolate icing on a light raised ring. Pairs dangerously well with a hot cup of coffee.</p>
+      </div>
+      <div class="menu-card reveal">
+        <span class="menu-card-emoji">🎉</span>
+        <h3>Sprinkle Party</h3>
+        <p>Pink glaze loaded with rainbow sprinkles. Makes any Tuesday feel like a celebration.</p>
+      </div>
+      <div class="menu-card reveal">
+        <span class="menu-card-emoji">🥐</span>
+        <h3>Kolaches</h3>
+        <p>A Texas morning tradition. Savory sausage tucked in warm, fluffy pastry dough. Yes, please.</p>
+      </div>
+      <div class="menu-card reveal">
+        <span class="menu-card-emoji">🌶️</span>
+        <h3>Boudin Rolls</h3>
+        <p>Louisiana-style boudin wrapped in fresh pastry — a Cajun twist you won't find just anywhere.</p>
+      </div>
+      <div class="menu-card reveal">
+        <span class="menu-card-emoji">☕</span>
+        <h3>Hot Coffee</h3>
+        <p>Brewed fresh and ready the moment you roll in. Because what's a donut without the perfect cup?</p>
+      </div>
+      <div class="menu-card reveal">
+        <span class="menu-card-emoji">🍎</span>
+        <h3>Fruit-Filled</h3>
+        <p>Strawberry, apple, or lemon jelly tucked inside a pillowy shell. A sweet surprise in every bite.</p>
+      </div>
+      <div class="menu-card reveal">
+        <span class="menu-card-emoji">🍑</span>
+        <h3>Cream Filled</h3>
+        <p>Whipped, dreamy vanilla cream inside a raised donut. Finished with a dusting of powdered sugar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-tag reveal">Our Story</p>
+    <h2 class="reveal">Small town. Big flavor.<br>Every single morning.</h2>
+    <div class="about-flex">
+      <div class="about-text reveal">
+        <p>Donut Palace has been a fixture on North Graham Street for years — the kind of place where the regulars have a usual and the staff already knows your order. We're up before the sun so you don't have to be, rolling and frying fresh batches every morning while Stephenville is still waking up.</p>
+        <p>Classic donuts, Texas kolaches, one-of-a-kind boudin rolls, and a hot cup of coffee — that's the whole deal. No gimmicks, no pretense, just good food made the right way at prices anyone can afford.</p>
+        <p>Come hungry. Bring your people. We'll have it ready.</p>
+        <a class="btn btn-primary" href="#visit" style="margin-top:.5rem; display:inline-block;">Get Directions 📍</a>
+      </div>
+      <div class="about-badge reveal">
+        <span class="big-num">4:30</span>
+        <span class="big-label">AM · Open daily<br>Because your morning<br>matters 👑</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-bg" id="reviews">
+  <div class="section-inner">
+    <p class="section-tag reveal">What People Are Saying</p>
+    <h2 class="reveal">4.5 ⭐ · 125 Google Reviews</h2>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Good food, great people, and great service."</p>
+        <p class="review-author">— Google Reviewer</p>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★☆</div>
+        <p>"Very nice staff, fast service. Wish the drive thru was a little faster, but worth every second."</p>
+        <p class="review-author">— Google Reviewer</p>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Great selection of doughnuts and other rolls. Exactly what you want from a local donut shop."</p>
+        <p class="review-author">— Google Reviewer</p>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Best donuts in Stephenville — hands down. I drive past two other places just to get here."</p>
+        <p class="review-author">— Local Regular</p>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The kolaches are unreal. Hot, fresh, and huge. My whole crew stops here before work every Friday."</p>
+        <p class="review-author">— Local Regular</p>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"A true small-town gem. Always fresh, always friendly. This place is the real Stephenville institution."</p>
+        <p class="review-author">— Google Reviewer</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:2.5rem;" class="reveal">
+      <a class="btn btn-primary" href="https://www.google.com/search?q=Donut+Palace+Stephenville+TX+reviews" target="_blank">Read All 125 Reviews on Google →</a>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="info-bg" id="visit">
+  <div class="section-inner">
+    <p class="section-tag reveal">Come See Us</p>
+    <h2 class="reveal">We're easy to find.<br>Impossible to forget.</h2>
+
+    <div class="info-grid">
+      <div class="info-card reveal">
+        <span class="ico">📍</span>
+        <h4>Address</h4>
+        <p>1421 N Graham St<br>Stephenville, TX 76401</p>
+      </div>
+      <div class="info-card reveal">
+        <span class="ico">🕓</span>
+        <h4>Hours</h4>
+        <p>Open Daily<br><strong>4:30 AM</strong> — until sold out<br>(early bird gets the glazed)</p>
+      </div>
+      <div class="info-card reveal">
+        <span class="ico">📞</span>
+        <h4>Phone</h4>
+        <p><a href="tel:+12544344150">(254) 434-4150</a><br>Give us a ring!</p>
+      </div>
+      <div class="info-card reveal">
+        <span class="ico">💵</span>
+        <h4>Price Range</h4>
+        <p>$1 – $10<br>Easy on the wallet,<br>heavy on the heart.</p>
+      </div>
+      <div class="info-card reveal">
+        <span class="ico">🚗</span>
+        <h4>Drive-Thru</h4>
+        <p>Yes! Roll up and<br>roll out with breakfast<br>without leaving your truck.</p>
+      </div>
+      <div class="info-card reveal">
+        <span class="ico">⭐</span>
+        <h4>Reviews</h4>
+        <p>4.5 stars · 125 reviews<br>on Google.<br>See for yourself.</p>
+      </div>
+    </div>
+
+    <div class="map-wrap reveal">
+      <span>📍</span>
+      <strong>1421 N Graham St, Stephenville, TX 76401</strong>
+      <a class="btn btn-primary" href="https://maps.google.com/?q=Donut+Palace+1421+N+Graham+St+Stephenville+TX" target="_blank">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">👑 Donut Palace</span>
+  1421 N Graham St · Stephenville, TX 76401<br>
+  <a href="tel:+12544344150">(254) 434-4150</a> · Open Daily from 4:30 AM<br><br>
+  <small style="opacity:.5;">© 2025 Donut Palace · Made with 🍩 in Stephenville, Texas</small>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
